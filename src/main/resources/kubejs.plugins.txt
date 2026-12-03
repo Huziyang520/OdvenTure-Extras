@@ -1,0 +1,1 @@
+io.odventure.extras.kubejs.OdventureExtrasKubeJSPlugin

@@ -1,0 +1,22 @@
+{
+  "type": "odventure:industrial_modular",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "minecraft:plains",
+      "lakes": false,
+      "features": false,
+      "structure_overrides": [],
+      "layers": [
+        {
+          "block": "minecraft:air",
+          "height": 63
+        },
+        {
+          "block": "minecraft:deepslate",
+          "height": 1
+        }
+      ]
+    }
+  }
+}
