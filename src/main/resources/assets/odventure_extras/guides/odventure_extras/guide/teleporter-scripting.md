@@ -7,53 +7,46 @@ navigation:
 
 # Scripting Teleporters
 
-A script in `kubejs/startup_scripts/` can register its own teleporter item:
+A script in `kubejs/startup_scripts/` can create its own teleporter item. The
+example below returns you to your own platform:
 
-```javascript
-OdventureTeleporter.create({
-    itemId: "my_platform_teleporter",
-    boundDimension: "odventure:my_platform",
-    targetMode: "last",                  // "last" or "fixed"
-    targetPos: { x: 0, y: 64, z: 0 },    // fallback, and the target of "fixed"
-    activation: "instant",               // "instant" or "hold"
-    holdTicks: 40,                       // 20 ticks = 1 second
-    infiniteUse: true,
-    cooldownTick: 20,
-    tooltip: ["Travels to my platform"],
-    modelResource: "odventure_extras:item/industrial_sand_teleporter"
-});
-```
+1. `OdventureTeleporter.create({`
+2. `    itemId: "my_platform_teleporter",`
+3. `    boundDimension: "odventure:my_platform",`
+4. `    targetMode: "last",`
+5. `    targetPos: { x: 0, y: 64, z: 0 },`
+6. `    activation: "instant",`
+7. `    cooldownTick: 20`
+8. `});`
 
-## Options
+## What you can set
 
-| Key | Type | Default | Effect |
-|-----|------|---------|--------|
-| `itemId` | String | required | Item id. A missing namespace becomes `odventure:`. |
-| `boundDimension` | String | required | Destination dimension, any namespace. |
-| `targetMode` | String | `"last"` | `"last"` returns to where you last left the dimension; `"fixed"` always uses `targetPos`. |
-| `targetPos` | Object | optional | `{ x, y, z }` landing spot. Without it a safe spot is searched. |
-| `activation` | String | `"instant"` | `"instant"` teleports on right click; `"hold"` needs the button to be held. |
-| `holdTicks` | Integer | `40` | Hold duration for `"hold"`. |
-| `infiniteUse` | Boolean | `true` | `false` consumes one point of durability per successful teleport. |
-| `cooldownTick` | Integer | `20` | Right click cooldown in ticks; `0` disables it. Shared per player. |
-| `tooltip` | Array | empty | Extra tooltip lines. |
-| `modelResource` | String | optional | Texture of the item, for example `odventure_extras:item/my_item`. |
+| Key | Type | Default | Meaning |
+|-----|------|---------|---------|
+| `itemId` | text | required | The item name. A missing namespace becomes `odventure:`. |
+| `boundDimension` | text | required | Destination dimension, from any namespace. |
+| `targetMode` | text | `"last"` | `"last"` returns to where you left; `"fixed"` always uses `targetPos`. |
+| `targetPos` | position | optional | `x`, `y`, `z` landing spot. Without it a safe spot is found. |
+| `activation` | text | `"instant"` | `"instant"` on right-click, `"hold"` while holding the button. |
+| `holdTicks` | number | `40` | Hold time for `"hold"`, 20 ticks per second. |
+| `infiniteUse` | yes/no | `true` | When off, each teleport costs one point of durability. |
+| `cooldownTick` | number | `20` | Delay before it can be used again. `0` turns the delay off. |
+| `tooltip` | list | empty | Extra lines shown when you hover the item. |
+| `modelResource` | text | optional | The texture, for example `odventure_extras:item/my_item`. |
 
-## Models and textures
+## Giving it a look
 
-An item without a model shows the purple and black missing texture. For every scripted
-teleporter the mod writes a generated item model into
+An item without a model shows the purple and black missing texture. For every
+scripted teleporter the mod writes a ready-made item model into
+`config/odventureextras/generated_resources/`, which is loaded automatically.
+The picture itself still has to exist in a resource pack at
+`assets/<namespace>/textures/item/<path>.png`.
 
-```
-config/odventureextras/generated_resources/assets/<namespace>/models/item/<path>.json
-```
+The easy way is to point `modelResource` at a texture that already exists, such
+as one of the built-in teleporters. Then you need no new artwork at all.
 
-which is loaded as a required client resource pack. The texture itself still has to exist
-in a resource pack at `assets/<namespace>/textures/item/<path>.png`. Pointing
-`modelResource` at an existing texture — as in the example above — needs no new art.
+## Sharing behaviour with the built-in ones
 
-## Behaviour
-
-Scripted teleporters use the same cooldown, failure message and `"last"` memory as the
-built-in ones. A script cannot replace a built-in item id; the later registration is
-logged and skipped.
+Scripted teleporters use the same cooldown, the same failure message and the
+same "last place" memory as the built-in ones. A script cannot replace a
+built-in item; a second registration with the same name is logged and skipped.

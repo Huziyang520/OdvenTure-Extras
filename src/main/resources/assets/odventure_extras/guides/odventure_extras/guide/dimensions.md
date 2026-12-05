@@ -7,55 +7,53 @@ navigation:
 
 # Dimensions
 
-The mod always registers three industrial dimensions. They do not depend on KubeJS.
+Odventure Extras always provides three industrial dimensions. They are part of
+the mod, so they work even when KubeJS is not installed.
 
-| Dimension | Platform | Decoration |
-|-----------|----------|------------|
-| `odventure:industrial_sand` | Sandstone | Plain platform |
-| `odventure:industrial_modular` | Deepslate | Deepslate tile border, sea lanterns in the four inner corners of every chunk |
-| `odventure:industrial_modular_stone` | Smooth stone | Stone brick border, sea lanterns in the four inner corners of every chunk |
+| Dimension | Platform | Look |
+|-----------|----------|------|
+| `odventure:industrial_sand` | Sandstone | A plain, wide platform |
+| `odventure:industrial_modular` | Deepslate | Deepslate tile border, sea lanterns in the corners |
+| `odventure:industrial_modular_stone` | Smooth stone | Stone brick border, sea lanterns in the corners |
 
-Every platform is a single layer at **Y = 63**, with air below it down to Y = 0. There is
-no bedrock and no bottom layer: falling off the platform means falling into the void.
-The three dimensions never generate vanilla structures such as villages or mineshafts.
+Every platform is a single layer at **height 63**. Below it there is nothing but
+air down to the bottom of the world. There is no bedrock and no floor, so falling
+off the edge means falling into the void. None of the three dimensions generate
+villages, mineshafts or any other structure.
 
-Landing at Y = 64 puts you exactly on top of the platform.
+Standing at height 64 puts you right on top of the platform.
 
-## Commands
+## Traveling there
 
-<CommandLink command="/odventure dimension list">/odventure dimension list</CommandLink>
-lists the three built-in dimensions and every dimension your scripts registered.
+- <CommandLink command="/odventure dimension list">/odventure dimension list</CommandLink>
+  prints every dimension you can reach, including the ones your scripts add.
+- <CommandLink command="/odventure dimension tp odventure:industrial_sand">/odventure dimension tp odventure:industrial_sand</CommandLink>
+  teleports you to the configured landing spot, which is `0 64 0` by default.
 
-<CommandLink command="/odventure dimension tp odventure:industrial_sand">/odventure dimension tp odventure:industrial_sand</CommandLink>
-teleports the executing player to the configured landing spot (default `0 64 0`).
-The `odventure:` prefix can be omitted. The command only works for dimensions this mod
-knows about; for the End, the Nether or any other dimension use a teleporter.
+You can leave out the `odventure:` part of the name. The command only knows the
+dimensions added by this mod; to visit the Nether, the End or any other place,
+use a teleporter instead.
 
-## Generated data pack
+## The data pack behind the scenes
 
-A dimension is recorded in the save's `level.dat`. To make sure the save can still be
-opened later, every script dimension is also written into the save itself:
+Minecraft remembers which dimensions a save has used inside that save's
+`level.dat`. To make sure the save still opens later, every dimension created by
+a script is also written into the save itself, in
+`<save>/datapacks/odventure_extras_dimensions/`.
 
-```
-<save>/datapacks/odventure_extras_dimensions/
-├── pack.mcmeta
-└── data/<namespace>/dimension_type/<id>.json
-    data/<namespace>/dimension/<id>.json
-```
+That folder is rebuilt from your scripts each time the server starts, so there is
+nothing to maintain there. The three built-in dimensions ship inside the mod and
+are not part of that folder.
 
-The folder is rewritten on every server start from the current scripts. Do not edit it —
-edit the script instead. The three built-in dimensions ship inside the mod jar and are
-not part of that folder.
+## Worlds made before this version
 
-## Old saves
+A dimension's terrain is fixed the moment the world is created, and Minecraft
+keeps that information in `level.dat`. Updating the mod does not reshape an
+existing world. If a world was made before the platform was raised to height 63,
+it keeps its old layout; create a new world to see the platform described here.
 
-The generator of a dimension is stored in `level.dat` when the world is created. Changing
-the mod later does not change the terrain of an existing world. Worlds made before the
-platform was raised to Y = 63 keep their old layout; create a new world to see the
-platform described here.
+## Rolling your own
 
-## Custom dimensions
-
-Script dimensions are described in [Scripting Dimensions](dimension-scripting.md). You can
-also add dimensions with a plain data pack; the file layout is the same as above and an
-example ships in the project as `数据包编写示例.md`.
+You can add your own dimensions with a KubeJS script — see
+[Scripting Dimensions](dimension-scripting.md) — or with a plain data pack. The
+project ships a data pack example in `数据包编写示例.md`.

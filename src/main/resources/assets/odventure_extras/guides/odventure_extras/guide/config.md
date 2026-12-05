@@ -6,49 +6,43 @@ navigation:
 
 # Configuration
 
-The mod keeps one common config file:
-
-```
-config/odventure_extras-common.toml
-```
-
-It is created on the first start. Edit it while the game is closed, or install
-**Neo Configuration Screen Port** to get an in-game screen: the config button of the mod
-in the mod list then opens it. Without that port the file is still used, only the screen
-is missing.
+All settings live in one file, `config/odventure_extras-common.toml`, which the
+mod writes the first time it starts. Edit it while the game is closed, or open
+it in game with the config button that **Neo Configuration Screen Port** adds to
+the mod list.
 
 ## Dimensions
 
-| Option | Default | Effect |
-|--------|---------|--------|
-| `builtInExplosionProtection` | `true` | Explosions do not break blocks inside the three built-in dimensions. Script dimensions use their own `explosionBreakBlock` option. |
-| `teleportX` / `teleportY` / `teleportZ` | `0` / `64` / `0` | Landing spot of `/odventure dimension tp` and the fallback landing spot of the built-in teleporters. `64` is the surface of the built-in platforms. |
+| Setting | Default | What it does |
+|---------|---------|--------------|
+| Explosion protection | on | Explosions cannot break blocks inside the three built-in dimensions. |
+| Landing X / Y / Z | 0 / 64 / 0 | Where `/odventure dimension tp` and the built-in teleporters land you. Height 64 is the platform surface. |
 
 ## Teleporters
 
-| Option | Default | Effect |
-|--------|---------|--------|
-| `builtInTeleporters` | `true` | Registers the six built-in teleporters. Turning it off does not delete items that already exist in a save. |
-| `infiniteUse` | `true` | Built-in teleporters never consume durability. |
-| `industrialActivation` | `INSTANT` | `INSTANT` teleports on right click, `HOLD` requires holding the button. |
-| `industrialCooldownTicks` | `20` | Cooldown after a successful industrial teleport, in ticks. `0` disables it. |
-| `vanillaActivation` | `HOLD` | Trigger of the Overworld, Nether and End teleporters. |
-| `vanillaHoldTicks` | `40` | Hold duration of those three teleporters, in ticks. |
+| Setting | Default | What it does |
+|---------|---------|--------------|
+| Enable built-in teleporters | on | Creates the six teleporters. Turning it off does not delete items already in a save. |
+| Unlimited durability | on | Built-in teleporters never wear out. |
+| Industrial trigger | Instant | How the three industrial teleporters react: a click, or a held click. |
+| Industrial cooldown | 20 ticks | Delay after a successful industrial teleport. 0 turns it off. |
+| Vanilla trigger | Hold | How the Overworld, Nether and End teleporters react. |
+| Vanilla hold time | 40 ticks | How long those three must be held, in ticks. |
 
 ## Commands
 
-| Option | Default | Effect |
-|--------|---------|--------|
-| `adminPermissionLevel` | `2` | Permission level needed by the editing and admin commands of `/bonuspackage`. `2` is a normal operator, `4` the server owner. |
+| Setting | Default | What it does |
+|---------|---------|--------------|
+| Admin permission level | 2 | The permission level needed for the editing and admin bonus package commands. 2 is a normal operator, 4 the server owner. |
 
 ## Bonus packages
 
-| Option | Default | Effect |
-|--------|---------|--------|
-| `dataDirectory` | `config/odventureextras/bonus_data` | Folder for the per-save package data, relative to the game or server directory. A blank value or one containing `..` falls back to the default. |
+| Setting | Default | What it does |
+|---------|---------|--------------|
+| Data folder | `config/odventureextras/bonus_data` | Where each save's package data is kept. A blank value, or one containing `..`, falls back to the default. |
 
-## After changing values
+## After changing a value
 
-Most options are read when they are used and apply immediately. The teleporter triggers
-and the landing spot are read when the items are registered or used; restart the game if
-a change does not show up.
+Most settings are read when they are used and apply right away. The teleporter
+trigger and landing spot are read when a teleporter is used; restart the game if
+a change does not seem to take effect.

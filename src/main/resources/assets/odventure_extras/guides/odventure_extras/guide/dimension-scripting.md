@@ -7,45 +7,49 @@ navigation:
 
 # Scripting Dimensions
 
-Inside `kubejs/startup_scripts/` a script can define its own flat dimension:
+Put a script in `kubejs/startup_scripts/` and it can build a flat dimension of
+your own. Here is the smallest useful example:
 
-```javascript
-OdventureDimension.create({
-    id: "my_platform",                  // odventure: is added when the namespace is omitted
-    layers: [
-        { block: "minecraft:stone_bricks", height: 3 },
-        { block: "minecraft:smooth_quartz", height: 3 }
-    ],
-    doDaylightCycle: false,
-    mobSpawnAllowed: false,
-    explosionBreakBlock: false,
-    fixedBrightness: 15,
-    generateStructures: false
-});
-```
+1. `OdventureDimension.create({`
+2. `    id: "my_platform",`
+3. `    layers: [`
+4. `        { block: "minecraft:stone_bricks", height: 3 }`
+5. `    ],`
+6. `    mobSpawnAllowed: false,`
+7. `    fixedBrightness: 15`
+8. `});`
 
-## Options
+The `id` becomes `odventure:my_platform` because the namespace defaults to
+`odventure:`. Layers are listed from the bottom up.
 
-| Key | Type | Default | Effect |
-|-----|------|---------|--------|
-| `id` | String | required | Dimension id. A missing namespace becomes `odventure:`. |
-| `layers` | Array | empty | Flat layers `{ block, height }`, bottom to top. `height` defaults to 1, `block` defaults to the `minecraft:` namespace. |
-| `doDaylightCycle` | Boolean | `false` | `false` fixes the time at noon. |
-| `mobSpawnAllowed` | Boolean | `false` | Whether monsters may spawn. |
-| `explosionBreakBlock` | Boolean | `false` | `false` keeps explosions from destroying blocks in this dimension. |
-| `fixedBrightness` | Integer | `15` | Ambient light, converted to `value / 15`. Values outside 0..15 are treated as 0. |
-| `generateStructures` | Boolean | `false` | Whether vanilla structures may generate. |
-| `doWeatherCycle` | Boolean | `false` | Accepted but has no effect on this game version; rain is controlled by the global game rule. |
-| `gravityModifier` | Float | `1.0` | Accepted but has no effect; gravity belongs to the entity, not to the dimension. |
+## What you can set
 
-## Rules
+| Key | Type | Default | Meaning |
+|-----|------|---------|---------|
+| `id` | text | required | The dimension name. A missing namespace becomes `odventure:`. |
+| `layers` | list | empty | Flat layers of `block` and `height`, listed bottom to top. |
+| `doDaylightCycle` | yes/no | `false` | When off, the time stays at noon. |
+| `mobSpawnAllowed` | yes/no | `false` | Whether monsters may spawn. |
+| `explosionBreakBlock` | yes/no | `false` | When off, explosions cannot break blocks here. |
+| `fixedBrightness` | number | `15` | Ambient light, from 0 to 15. |
+| `generateStructures` | yes/no | `false` | Whether vanilla structures may generate. |
 
-- The three built-in ids cannot be replaced. A script that uses one of them is logged and
-  ignored; the built-in definition wins.
-- Dimensions are registered at startup only. Restart the game after every change.
-- Never delete a dimension that an existing save has visited. `level.dat` refers to its
-  dimension type, and a missing definition makes the save impossible to open.
-- The generated data pack in the save keeps the scripts' dimensions alive; restoring the
-  script with the same id is enough to repair such a save.
-- Every new chunk in a modular dimension is decorated once. Chunks that already exist are
-  left alone, so player builds are never overwritten.
+`block` without a namespace means `minecraft:` and `height` defaults to 1.
+
+## Two settings that do nothing here
+
+`doWeatherCycle` and `gravityModifier` are accepted so old scripts keep loading,
+but this version of Minecraft cannot apply them. Weather is controlled by a
+world-wide game rule, and gravity belongs to each creature rather than to a
+dimension. Both are ignored with a note in the log.
+
+## Good to know
+
+- The three built-in names cannot be replaced. A script that uses one of them is
+  logged and skipped.
+- Dimensions are created only while the game starts. Restart after every change.
+- Never remove a dimension that an existing save has visited. The save records
+  it, and losing the definition makes that save impossible to open. Restoring
+  the script with the same name repairs it.
+- In a modular dimension every new chunk is decorated once. Chunks that already
+  exist are left alone, so your builds are never overwritten.

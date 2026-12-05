@@ -7,51 +7,43 @@ navigation:
 
 # 传送器脚本
 
-在 `kubejs/startup_scripts/` 里可以注册自己的传送器物品：
+在 `kubejs/startup_scripts/` 里的脚本可以创建自己的传送器物品。下面这个例子会把
+你送回自己的平台：
 
-```javascript
-OdventureTeleporter.create({
-    itemId: "my_platform_teleporter",
-    boundDimension: "odventure:my_platform",
-    targetMode: "last",                  // "last" 或 "fixed"
-    targetPos: { x: 0, y: 64, z: 0 },    // 兜底落点；"fixed" 时就是固定目标
-    activation: "instant",               // "instant" 或 "hold"
-    holdTicks: 40,                       // 20 tick = 1 秒
-    infiniteUse: true,
-    cooldownTick: 20,
-    tooltip: ["传送到我的平台"],
-    modelResource: "odventure_extras:item/industrial_sand_teleporter"
-});
-```
+1. `OdventureTeleporter.create({`
+2. `    itemId: "my_platform_teleporter",`
+3. `    boundDimension: "odventure:my_platform",`
+4. `    targetMode: "last",`
+5. `    targetPos: { x: 0, y: 64, z: 0 },`
+6. `    activation: "instant",`
+7. `    cooldownTick: 20`
+8. `});`
 
-## 配置项
+## 可以设置的内容
 
-| 键 | 类型 | 默认值 | 作用 |
+| 键 | 类型 | 默认值 | 含义 |
 |----|------|--------|------|
-| `itemId` | String | 必填 | 物品 ID；省略命名空间补 `odventure:`。 |
-| `boundDimension` | String | 必填 | 目标维度，可用任意命名空间。 |
-| `targetMode` | String | `"last"` | `"last"` 回到上次离开该维度的位置；`"fixed"` 永远用 `targetPos`。 |
-| `targetPos` | Object | 可省略 | `{ x, y, z }` 落点；省略时自动搜索安全位置。 |
-| `activation` | String | `"instant"` | `"instant"` 右键即传；`"hold"` 需要长按。 |
-| `holdTicks` | Integer | `40` | `"hold"` 模式的长按时长。 |
-| `infiniteUse` | Boolean | `true` | `false` 时每次成功传送消耗 1 点耐久。 |
-| `cooldownTick` | Integer | `20` | 右键冷却（tick）；`0` 表示无冷却。按玩家计算、所有传送器共用。 |
-| `tooltip` | Array | 空 | 额外的悬浮提示文本。 |
-| `modelResource` | String | 可省略 | 物品贴图，例如 `odventure_extras:item/my_item`。 |
+| `itemId` | 文本 | 必填 | 物品名。不写命名空间时补 `odventure:`。 |
+| `boundDimension` | 文本 | 必填 | 目标维度，可用任意命名空间。 |
+| `targetMode` | 文本 | `"last"` | `"last"` 回到上次离开的位置；`"fixed"` 永远用 `targetPos`。 |
+| `targetPos` | 坐标 | 可省略 | `x`、`y`、`z` 落点。省略时会寻找安全位置。 |
+| `activation` | 文本 | `"instant"` | `"instant"` 右键即传；`"hold"` 需要按住。 |
+| `holdTicks` | 数字 | `40` | `"hold"` 的长按时长，20 tick 为一秒。 |
+| `infiniteUse` | 是/否 | `true` | 关闭时每次传送消耗 1 点耐久。 |
+| `cooldownTick` | 数字 | `20` | 再次使用前的等待时间，`0` 表示不冷却。 |
+| `tooltip` | 列表 | 空 | 鼠标悬停时显示的额外文字。 |
+| `modelResource` | 文本 | 可省略 | 贴图，例如 `odventure_extras:item/my_item`。 |
 
-## 模型与贴图
+## 给它一个外观
 
-没有模型的物品会显示紫黑缺失贴图。每个脚本传送器的物品模型由模组生成到：
+没有模型的物品会显示紫黑缺失贴图。对于每个脚本传送器，模组会把它需要物品模型写进
+`config/odventureextras/generated_resources/`，并自动加载。贴图本身仍需存在于资源包
+的 `assets/<命名空间>/textures/item/<路径>.png`。
 
-```
-config/odventureextras/generated_resources/assets/<命名空间>/models/item/<路径>.json
-```
+最省事的做法，是把 `modelResource` 指向一张已经存在的贴图，比如某个内置传送器的
+贴图，这样完全不需要新画素材。
 
-该目录作为必需客户端资源包加载。贴图本体仍需资源包提供，路径为
-`assets/<命名空间>/textures/item/<路径>.png`。像上面示例那样直接指向已有贴图，
-就不需要新美术资源。
+## 与内置传送器的共同之处
 
-## 行为
-
-脚本传送器与内置传送器共用冷却、失败提示与 `"last"` 记忆。脚本不能替换内置物品
-ID；重复注册会被记录并跳过。
+脚本传送器与内置传送器共用同一套冷却、失败提示和「上次位置」记忆。脚本不能取代
+内置物品；用同一个名字再次注册只会被记一条日志并跳过。

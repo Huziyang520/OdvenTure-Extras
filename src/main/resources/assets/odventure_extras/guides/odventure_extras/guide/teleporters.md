@@ -14,40 +14,43 @@ item_ids:
 
 # Teleporters
 
-Six teleporters ship with the mod. They work without KubeJS and are found in the
+Six teleporters come with the mod. They work without KubeJS and sit in the
 creative tab **Tools & Utilities**.
 
-| Teleporter | Destination | Trigger | Fallback landing |
-|------------|-------------|---------|------------------|
-| <ItemLink id="industrial_sand_teleporter" /> | Sandstone platform | Right click | `0 64 0` |
-| <ItemLink id="industrial_modular_teleporter" /> | Deepslate modular platform | Right click | `0 64 0` |
-| <ItemLink id="industrial_modular_stone_teleporter" /> | Stone modular platform | Right click | `0 64 0` |
-| <ItemLink id="overworld_teleporter" /> | Overworld | Hold right click (2 s) | Safe spot search |
-| <ItemLink id="nether_teleporter" /> | Nether | Hold right click (2 s) | Safe spot search |
-| <ItemLink id="end_teleporter" /> | End | Hold right click (2 s) | Safe spot search |
+| Teleporter | Takes you to | How to use |
+|------------|--------------|------------|
+| <ItemLink id="industrial_sand_teleporter" /> | Sandstone platform | Right-click |
+| <ItemLink id="industrial_modular_teleporter" /> | Deepslate platform | Right-click |
+| <ItemLink id="industrial_modular_stone_teleporter" /> | Stone platform | Right-click |
+| <ItemLink id="overworld_teleporter" /> | Overworld | Hold right-click for 2 seconds |
+| <ItemLink id="nether_teleporter" /> | Nether | Hold right-click for 2 seconds |
+| <ItemLink id="end_teleporter" /> | End | Hold right-click for 2 seconds |
 
-## Where they take you
+## Where a teleporter lands you
 
-By default a teleporter sends you back to **where you last left that dimension**. The
-position is remembered when you travel away from the dimension or log out inside it, and
-it is stored in your own player data, so every player has their own memory.
+By default a teleporter returns you to **the place where you last left that
+dimension**. That spot is remembered when you travel away or log out inside the
+dimension, and it is stored in your own player data, so every player has their
+own.
 
-If nothing has been remembered yet — a fresh world, a dimension you never visited — the
-teleporter uses its configured landing spot. The three industrial teleporters use the
-configured landing position (`0 64 0` by default, the surface of their platform). The
-vanilla teleporters have no fixed spot and instead search for a safe place to stand.
+If nothing is remembered yet — a new world, or a dimension you have never
+visited — the teleporter falls back to a safe spot. The three industrial
+teleporters use the configured landing position, `0 64 0` by default, which is
+the surface of their platform. The vanilla teleporters have no fixed spot and
+look for solid ground instead.
 
-## Cooldown and failure
+## Cooldown and failures
 
-- A successful teleport starts a cooldown (20 ticks by default for the industrial ones).
-  The cooldown belongs to the player and is shared by every teleporter they carry.
-- Using a teleporter while it is cooling down shows a red message in chat.
-- A teleport that cannot be completed — for example a destination that is not loaded —
-  also shows a red message instead of silently doing nothing.
-- Built-in teleporters have unlimited durability. Both the trigger and the cooldown can be
-  changed in the config file, see [Configuration](config.md).
+- A successful teleport starts a short cooldown. It belongs to the player and is
+  shared by every teleporter they carry.
+- Using a teleporter during its cooldown shows a red message in chat.
+- If a teleport cannot be completed — for example the destination is not loaded
+  — you get a red message instead of silence.
+- Built-in teleporters never wear out. The trigger, the cooldown and the landing
+  spot can all be changed in the settings; see [Configuration](config.md).
 
-## Scripted teleporters
+## Making your own
 
-Scripts can create more teleporters, including ones bound to the End, the Nether or a
-dimension of another mod. See [Scripting Teleporters](teleporter-scripting.md).
+Scripts can add more teleporters, including ones that lead to the End, the
+Nether or a dimension from another mod. See
+[Scripting Teleporters](teleporter-scripting.md).

@@ -35,9 +35,8 @@ logoFile="odventure_extras.png"
 
 [[dependencies.${mod_id}]]
     modId="kubejs"
-    # Optional on purpose: without KubeJS the mod must still load (all features are
-    # disabled at runtime) - see OdventureExtras#isKubeJSLoaded. A mandatory dependency
-    # would make Forge refuse to start the game at all.
+    # Optional: without KubeJS the mod still loads. The built-in dimensions, teleporters
+    # and guide stay usable; only the commands and scripting APIs are disabled at runtime.
     mandatory=false
     versionRange="[2001,)"
     ordering="AFTER"
@@ -53,8 +52,8 @@ logoFile="odventure_extras.png"
 
 [[dependencies.${mod_id}]]
     modId="neoconfigurationscreenport"
-    # Optional client mod: renders this mod's config file as an in-game screen.
-    mandatory=false
+    # Required client dependency: it renders this mod's config file as an in-game screen.
+    mandatory=true
     versionRange="[0,)"
     ordering="AFTER"
     side="CLIENT"

@@ -7,44 +7,46 @@ navigation:
 
 # Scripting Bonus Packages
 
-A script in `kubejs/startup_scripts/` can register packages and maintain the blacklist of
-mod reward pools.
+A script in `kubejs/startup_scripts/` can register packages and keep the
+blacklist of mod reward pools under control.
 
-```javascript
-OdventureBonusPackage.create({
-    name: "starter_pack",
-    items: [
-        { id: "minecraft:wooden_pickaxe", count: 1 },
-        { id: "minecraft:cooked_beef", count: 16 },
-        { id: "minecraft:diamond_sword", count: 1,
-          nbt: '{Enchantments:[{id:"minecraft:sharpness",lvl:5s}]}' }
-    ],
-    key: "WELCOME-2026"        // optional one-time key
-});
+## A finished package, line by line
 
-// Keep these items out of every mod reward pool:
-OdventureBonusPackage.blacklist("modid:some_item");
-OdventureBonusPackage.allow("modid:some_item");
-OdventureBonusPackage.clearBlacklist();
-```
+1. `OdventureBonusPackage.create({`
+2. `    name: "starter_pack",`
+3. `    items: [`
+4. `        { id: "minecraft:wooden_pickaxe", count: 1 },`
+5. `        { id: "minecraft:cooked_beef", count: 16 }`
+6. `    ],`
+7. `    key: "WELCOME-2026"`
+8. `});`
 
-## Options
+`key` is optional; it sets the same one-time key that `/bonuspackage lock` would.
+Each entry may also carry `nbt`, written as an SNBT string, to keep enchantments
+or a custom name.
 
-| Key | Type | Effect |
-|-----|------|--------|
-| `name` | String | Package name, required. Re-using the name of a package created by a command overrides it. |
-| `items` | Array | `{ id, count, nbt }`. `count` defaults to 1, `nbt` is an SNBT string. |
-| `key` | String | Optional one-time key, the same thing `/bonuspackage lock` sets. |
+## What you can set
 
-## Blacklist
+| Key | Type | Meaning |
+|-----|------|---------|
+| `name` | text | Package name, required. Using the name of an existing package overrides it. |
+| `items` | list | Entries with `id`, an optional `count` and optional `nbt`. |
+| `key` | text | Optional one-time key. |
 
-`blacklist`, `allow` and `clearBlacklist` only affect packages created with
-`/bonuspackage build mod`. A mod pool resolves its items when it is claimed, so items
-added by another mod later are included automatically, and blacklisted ids are skipped.
+## Keeping items out of mod pools
 
-## Dynamic rewards are not supported
+These three calls only affect packages made with `/bonuspackage build mod`:
 
-`dynamicReward` functions from the early design are not called. A server thread cannot
-safely call back into a script function later. Register one package per outcome instead
-and hand it out from a server script event with a command such as
-`/bonuspackage give <player> <name>`.
+- `OdventureBonusPackage.blacklist("modid:some_item")` — skip this item.
+- `OdventureBonusPackage.allow("modid:some_item")` — stop skipping it.
+- `OdventureBonusPackage.clearBlacklist()` — skip nothing.
+
+A mod pool is filled when it is claimed, so items another mod adds later are
+included automatically, and anything on the blacklist is left out.
+
+## Why not a reward function
+
+Older examples show a `dynamicReward` function that computes rewards on the fly.
+It is not called: the server cannot safely jump back into a script later. The
+simple replacement is to register one package per outcome and hand it out from a
+server script, for example by running `/bonuspackage give <player> <name>`.

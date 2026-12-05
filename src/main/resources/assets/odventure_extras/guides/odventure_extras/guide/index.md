@@ -5,28 +5,28 @@ navigation:
 
 # Odventure Extras
 
-Odventure Extras is a helper mod for modpack authors. It ships floating industrial
-dimensions, teleporter items that take you back to them, a command driven bonus package
-system, and scripting APIs for KubeJS.
+This book explains everything Odventure Extras adds to your world: floating
+industrial dimensions, the teleporters that reach them, the bonus package
+system for handing out rewards, and the in-game settings.
 
 <SubPages />
 
-## What is in the box
+## What you can do with it
 
-- **Three built-in industrial dimensions** — a sandstone platform and two modular
-  platforms, all floating over the void.
-- **Six built-in teleporters** — one per built-in dimension plus one for the Overworld,
-  the Nether and the End. By default they return you to where you last left that dimension.
-- **Bonus packages** — pack the items of an inventory, a container or a whole mod into a
-  package, then hand it out once per player or protect it with a one-time key.
-- **Scripting** — `OdventureDimension`, `OdventureTeleporter` and `OdventureBonusPackage`
-  let a KubeJS script define all of the above without touching Java.
+- Visit three ready-made industrial platforms that float above an endless void.
+- Build, decorate and expand on them without ever touching the ground.
+- Hand your players a teleporter that brings them straight back to their base.
+- Package up a starter kit and give it to everyone exactly once, or protect it
+  with a secret key.
+- Change how the mod behaves without editing any code.
 
-## Requirements
+## Before you start
 
-- **KubeJS** — required for the commands and the scripting APIs.
-- **GuideME** — required for this guide book.
-- **Neo Configuration Screen Port** — optional, adds the in-game configuration screen.
+Odventure Extras expects two things from your mod list:
 
-Without KubeJS the mod still loads: the built-in dimensions, their data pack and the
-teleporters keep working, but no `/odventure` or `/bonuspackage` command is registered.
+- **Neo Configuration Screen Port** — needed for the in-game settings screen.
+- **KubeJS** — optional. Without it the built-in dimensions, teleporters and
+  guide still work; only the commands and scripting features are switched off.
+
+If you are the pack author, keep reading. The next page walks you through your
+first steps.

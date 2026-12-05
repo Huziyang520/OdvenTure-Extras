@@ -1,17 +1,17 @@
 # Odventure Extras
 
 > **In short:** a helper mod for modpack authors. It adds floating industrial dimensions,
-> teleporter items, a command driven bonus package system, a built-in guide book (GuideME)
-> and an optional in-game config screen (Neo Configuration Screen Port). Dimensions,
-> teleporters and packages can be defined from KubeJS scripts.
+> teleporter items, a command driven bonus package system, a built-in guide book (GuideME),
+> and an in-game config screen. It requires Neo Configuration Screen Port on the client;
+> KubeJS is optional and lets you define dimensions, teleporters and packages by script.
 >
 > The full documentation below is written in Chinese.
 
 > 整合包辅助工具模组 —— 自定义工业维度系统 × 奖励包指令系统 × 内置指南
 >
 > **适用版本**：Minecraft **1.20.1**（Forge `[47,)`）
-> **前置依赖**：**[KubeJS]**（版本 `[2001,)`，功能必需）；可选 **[GuideME]**（内置指南书）、
-> **Neo Configuration Screen Port**（游戏内配置界面）
+> **必需前置**：**[Neo Configuration Screen Port]**（游戏内设置界面，客户端）
+> **可选前置**：**[KubeJS]**（指令与脚本，`[2001,)`）、**[GuideME]**（内置指南书）
 > **仓库地址**：<https://github.com/Huziyang520/Odventure-Extras>
 > **反馈地址**：<https://github.com/Huziyang520/Odventure-Extras/issues> ｜ <https://issue.mengcai.online/>
 > **配套文档**：`数据包编写示例.md`（用数据包新增/魔改维度）、`文档包/项目结构文档-OTE.md`（结构与接口）
@@ -27,7 +27,7 @@
 | **模块 A · 便携工业维度系统** | 内置 3 套工业维度，并允许用脚本注册任意超平坦虚空维度与「右键即跨维度传送」的传送器道具 |
 | **模块 B · 奖励包系统** | 通过指令把背包 / 容器 / 整个模组的物品打包成「奖励包」，配合密钥或一次性领取规则发放给玩家 |
 | **模块 C · 内置指南** | 依赖 GuideME 的指南书物品，中英双语讲解维度、传送器、奖励包、脚本与配置 |
-| **模块 D · 配置界面** | 依赖 Neo Configuration Screen Port 把配置文件渲染成游戏内界面（未安装时仍可手改 TOML） |
+| **模块 D · 配置界面** | 依赖必需的 Neo Configuration Screen Port 把配置文件渲染成游戏内界面 |
 
 ### 核心设计理念
 
@@ -35,10 +35,10 @@
 
 ### 前置与降级
 
-- KubeJS 在 `mods.toml` 中声明为**可选依赖**（`mandatory=false`、`ordering=AFTER`）：未安装 KubeJS 时游戏**不会**因缺少前置而拒绝启动；
-- 未安装 KubeJS 时：**脚本相关功能全部禁用**，`/odventure`、`/bonuspackage` 指令不注册，日志打印提示信息；
-- **仍然可用**：三个内置维度及其数据包、模块化平台图案、维度防爆规则、六把内置传送器——这些不依赖 KubeJS，否则已经用到自定义维度的存档会在卸载 KubeJS 后无法打开；
-- **GuideME** 与 **Neo Configuration Screen Port** 同样为可选依赖：缺少 GuideME 时不注册指南书物品，缺少配置界面前置时配置文件照常生效，只是没有图形界面。
+- **Neo Configuration Screen Port 是必需依赖**（`mandatory=true`、`side=CLIENT`）：它提供游戏内设置界面，客户端缺少它时游戏不会启动。
+- **KubeJS 是可选依赖**（`mandatory=false`、`ordering=AFTER`）：未安装时游戏**不会**拒绝启动，只是脚本与指令功能关闭。
+- 未安装 KubeJS 时：`/odventure`、`/bonuspackage` 指令不注册，日志打印提示信息；**三个内置维度及其数据包、模块化平台图案、维度防爆规则、六把内置传送器仍然可用**——否则已经用到自定义维度的存档会在卸载 KubeJS 后无法打开。
+- **GuideME 是可选依赖**：缺少它时不注册指南书物品，其余功能不受影响。
 
 ---
 
@@ -48,13 +48,13 @@
 |------|------|
 | Minecraft | 1.20.1 |
 | 加载器 | Forge（`forge_version_range [47,)`、`loader_version_range [47,)`） |
-| 前置模组 | [KubeJS]（`[2001,)`，功能必需）；[GuideME]（可选，指南书）；Neo Configuration Screen Port（可选，配置界面） |
+| 前置模组 | **[Neo Configuration Screen Port]**（必需，客户端）；可选 [KubeJS]（`[2001,)`，指令与脚本）、[GuideME]（指南书） |
 | Java | 17（编译目标；服务端运行 1.20.1 需 Java 17+） |
 
 安装步骤：
 
 1. 把 `odventure_extras-<版本>.jar` 放进游戏根目录 `mods/`；
-2. 确认 `mods/` 内同时存在对应版本的 KubeJS；需要指南书时再放入 GuideME，需要图形化配置时放入 Neo Configuration Screen Port；
+2. 确认 `mods/` 内安装了 **Neo Configuration Screen Port**（必需）；想用指令与脚本时再放入 KubeJS，想读指南书时放入 GuideME；
 3. 启动游戏。首次启动会自动创建两个运行时目录：
    - `config/odventureextras/bonus_data/`（奖励包数据）
    - `config/odventureextras/generated_resources/`（脚本传送器模型）
@@ -346,7 +346,7 @@ config/odventureextras/bonus_data/<存档目录名>/bonus_data.json
 
 配置文件：`config/odventure_extras-common.toml`（首次启动生成）。
 
-安装 [Neo Configuration Screen Port] 后，模组列表里的配置按钮会把该文件渲染成游戏内界面；
+安装必需的 [Neo Configuration Screen Port] 后，模组列表里的配置按钮会把该文件渲染成游戏内界面；
 未安装时直接编辑 TOML，功能完全一致。
 
 | 选项 | 默认值 | 说明 |
@@ -453,7 +453,8 @@ Failed to load level data or datapacks, can't proceed with server load
 - **维度**：仅启动时一次性注册，不支持热重载；`doWeatherCycle`、`gravityModifier` 不生效（启动日志会给出警告）；`generateStructures` 只影响**新建世界**，已有存档的生成器参数已写入 `level.dat`。
 - **内置维度的可配置性**：三个预设的结构、平台高度（Y=63）随 jar 内的数据包固定，`OdventureDimension.create` 无法覆盖（会被忽略并打印警告）；可配置的是落点、防爆与传送器行为。
 - **奖励包**：脚本函数式 `dynamicReward` 不支持；无「查看已作废密钥」指令；密钥只能靠脚本或 `lock` 指令设置。
-- **指南与配置界面**：分别依赖 GuideME 与 Neo Configuration Screen Port；缺失时只少对应功能，不影响模组加载。
+- **指南**：依赖可选的 GuideME，缺失时只少指南书，不影响模组加载。
+- **配置界面**：依赖必需的 Neo Configuration Screen Port，客户端缺少它时游戏不会启动。
 
 ---
 

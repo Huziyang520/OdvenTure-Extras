@@ -7,49 +7,46 @@ navigation:
 
 # 维度
 
-模组始终注册三座工业维度，它们不依赖 KubeJS。
+Odventure Extras 始终提供三座工业维度。它们属于模组本身，所以即使没有安装
+KubeJS 也能使用。
 
-| 维度 | 平台材质 | 装饰 |
+| 维度 | 平台材质 | 外观 |
 |------|----------|------|
-| `odventure:industrial_sand` | 砂岩 | 纯平台 |
-| `odventure:industrial_modular` | 深板岩 | 区块边缘为深板岩瓦，内部四角放海晶灯 |
-| `odventure:industrial_modular_stone` | 平滑石 | 区块边缘为石砖，内部四角放海晶灯 |
+| `odventure:industrial_sand` | 砂岩 | 一整块平整平台 |
+| `odventure:industrial_modular` | 深板岩 | 深板岩瓦边框，四角是海晶灯 |
+| `odventure:industrial_modular_stone` | 平滑石 | 石砖边框，四角是海晶灯 |
 
-平台只有一层，位于 **Y = 63**，其下直到 Y = 0 全是空气。没有基岩也没有底层，掉下
-平台就是掉进虚空。三座维度都不会生成村庄、矿井等原版结构。
+每座平台只有一层，位于**高度 63**。它下面一直到世界底部全是空气，没有基岩、
+也没有底板，所以掉出平台就是掉进虚空。三座维度都不会生成村庄、矿井等任何结构。
 
-站在 Y = 64，正好落在平台表面。
+站在高度 64，正好落在平台表面。
 
-## 指令
+## 前往维度
 
-<CommandLink command="/odventure dimension list">/odventure dimension list</CommandLink>
-列出三座内置维度以及脚本注册的全部维度。
+- <CommandLink command="/odventure dimension list">/odventure dimension list</CommandLink>
+  会列出你能抵达的全部维度，包括脚本添加的维度。
+- <CommandLink command="/odventure dimension tp odventure:industrial_sand">/odventure dimension tp odventure:industrial_sand</CommandLink>
+  会把你送到配置好的落点，默认是 `0 64 0`。
 
-<CommandLink command="/odventure dimension tp odventure:industrial_sand">/odventure dimension tp odventure:industrial_sand</CommandLink>
-把执行指令的玩家传送到配置的落点（默认 `0 64 0`）。`odventure:` 前缀可以省略。
-该指令只接受本模组已知的维度；要去末地、下界或其它维度请用传送器。
+维度名里的 `odventure:` 可以省略。这条指令只认识本模组添加的维度；想去下界、末地
+或别的地方，请改用传送器。
 
-## 生成的数据包
+## 背后的数据包
 
-维度会被写进存档的 `level.dat`。为保证存档以后仍能打开，脚本维度还会被写进存档
-本身：
+Minecraft 会把一个存档用过的维度记在存档里的 `level.dat`。为了确保存档以后还能
+打开，每个由脚本创建的维度也会被写进存档自身，位于
+`<存档>/datapacks/odventure_extras_dimensions/`。
 
-```
-<存档>/datapacks/odventure_extras_dimensions/
-├── pack.mcmeta
-└── data/<命名空间>/dimension_type/<id>.json
-    data/<命名空间>/dimension/<id>.json
-```
+这个文件夹在每次服务端启动时都会按你的脚本重建，所以你不用维护它。三座内置维度
+随模组一起分发，不在这个文件夹里。
 
-该目录每次服务端启动都会按当前脚本整体重写，不要手工编辑，改脚本即可。三座内置
-维度随模组 jar 分发，不在这个目录里。
+## 旧版本创建的世界
 
-## 旧存档
+维度的地形在世界创建的那一刻就确定了，Minecraft 会把它写进 `level.dat`。升级模组
+不会改变已有世界的地形。如果世界是在平台抬到高度 63 之前创建的，它会保留旧布局；
+想看本指南描述的平台，请新建一个世界。
 
-维度的生成器在创建世界时写入 `level.dat`，之后改模组不会改变已有世界的地形。平台
-抬到 Y = 63 之前创建的世界会保留旧布局；想看本指南描述的平台需要新建世界。
+## 自己做一个
 
-## 自定义维度
-
-脚本维度的写法见[维度脚本](dimension-scripting.md)。也可以用普通数据包添加维度，
-目录结构与上面一致，项目里附带 `数据包编写示例.md`。
+你可以用 KubeJS 脚本添加自己的维度，见[维度脚本](dimension-scripting.md)；也可以
+用普通数据包实现。项目里附带了数据包示例 `数据包编写示例.md`。
