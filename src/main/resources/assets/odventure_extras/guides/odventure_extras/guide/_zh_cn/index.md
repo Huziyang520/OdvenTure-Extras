@@ -22,7 +22,8 @@ navigation:
 
 Odventure Extras 需要你的模组列表里有：
 
-- **Neo Configuration Screen Port**——游戏内设置界面依赖它，缺少时模组无法启动。
+- **Neo Configuration Screen Port**——客户端必需。它提供游戏内设置界面，
+  客户端缺少它无法启动。
 - **KubeJS**——可选。没有它时，内置维度、传送器和本指南照常可用，只有指令与
   脚本功能会关闭。
 

@@ -27,8 +27,9 @@ navigation:
 
 ## 没有配置界面
 
-那个界面来自 **Neo Configuration Screen Port**。安装后使用模组列表里的配置按钮。
-在此之前，可以手动编辑 `config/odventure_extras-common.toml`。
+那个界面来自 **Neo Configuration Screen Port**，它是客户端的必需前置，客户端缺少
+它无法启动。专用服务端没有游戏内界面，请直接手动编辑
+`config/odventure_extras-common.toml`。
 
 ## 传送器没反应
 

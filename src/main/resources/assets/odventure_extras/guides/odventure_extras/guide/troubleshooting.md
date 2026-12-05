@@ -32,9 +32,9 @@ all, so install GuideME and restart. The book then appears in the creative tab
 
 ## There is no config screen
 
-That screen comes from **Neo Configuration Screen Port**. Install it and use the
-config button in the mod list. Until then you can edit
-`config/odventure_extras-common.toml` by hand.
+That screen comes from **Neo Configuration Screen Port**, which is required on the
+client; a client without it refuses to start. On a dedicated server there is no
+in-game screen, so edit `config/odventure_extras-common.toml` by hand instead.
 
 ## A teleporter does nothing
 

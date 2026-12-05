@@ -24,7 +24,8 @@ system for handing out rewards, and the in-game settings.
 
 Odventure Extras expects two things from your mod list:
 
-- **Neo Configuration Screen Port** — needed for the in-game settings screen.
+- **Neo Configuration Screen Port** — required on the client. It provides the
+  in-game settings screen, and a client cannot start without it.
 - **KubeJS** — optional. Without it the built-in dimensions, teleporters and
   guide still work; only the commands and scripting features are switched off.
 

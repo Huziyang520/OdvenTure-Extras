@@ -10,9 +10,10 @@ item_ids:
 
 ## Installing
 
-1. Drop the mod jar into the `mods` folder of your instance or server.
-2. Install **Neo Configuration Screen Port** as well. It is required for the in-game
-   settings screen and the mod will not start without it.
+1. Drop the mod jar into the `mods` folder of your client or server.
+2. On the **client**, also install **Neo Configuration Screen Port**. The in-game
+   settings screen needs it and a client without it will not start. A dedicated
+   server does not need it.
 3. Install **KubeJS** only if you want to use the commands and scripts. The built-in
    dimensions and teleporters work without it.
 4. Start the game once so the mod can create its files.
