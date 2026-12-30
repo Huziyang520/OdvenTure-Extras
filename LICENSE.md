@@ -15,7 +15,76 @@ All rights in this work (including but not limited to copyright, the right to mo
 
 ---
 
-## 2. Modpack Inclusion Permission for Mods (CurseForge-Hosted Only)
+## 2. What You CAN Do
+
+Subject to the terms of this license, you are permitted to:
+
+1. **View, learn and draw inspiration.** You may view and read the code, learn from it, draw inspiration from it, and copy portions of the code for use in your own projects.
+
+2. **Fork and modify.** You may fork this repository and modify the code.
+
+3. **Contribute.** You may submit Pull Requests to this repository.
+
+4. **Build on this project.** You may write other projects based on this project and its API (if any). Addons are fully allowed.
+
+---
+
+## 3. What You CANNOT Do
+
+Except as expressly permitted in this license, the following actions are strictly prohibited without the author's prior written authorization:
+
+1. **Claim ownership.** You may not claim any part of this code as your own property.
+
+2. **Redistribute without permission.** You may not redistribute this project (source code or compiled versions) without the explicit permission of the license holder, Huziyang520.
+
+3. **Copy large portions without attribution.** You may not copy large portions of code (classes, complex methods) without indicating their source.
+
+4. **Commercialize.** You may not commercialize any part of this project, including but not limited to:
+   - selling the code;
+   - selling the compiled project;
+   - using a paywall or "donations" to restrict access to any part of the project's content.
+
+   **Exception:** CurseForge's "Points" system is explicitly exempted.
+
+5. **Redistribute the Jar file.** Distributing, reposting, mirroring or otherwise making this mod's Jar file available for download on any other platform (Modrinth, GitHub, Discord, cloud drives, forums, Tieba, QQ groups, etc.), or packaging it into any modpack distribution file, is prohibited except as expressly permitted in Section 7.
+
+6. **Distribute modified modpacks.** Redistributing a modified version of any modpack published by Huziyang520 is prohibited except as permitted in Section 8.
+
+7. **Reverse-engineer.** Decompiling, disassembling or reverse-engineering compiled artifacts of this work is prohibited. Copying portions of the source code remains subject to Sections 2 and 4.
+
+8. **Tamper with notices.** Removing, obscuring or tampering with the copyright notice, license text or author attribution contained in this work's files is prohibited.
+
+---
+
+## 4. What You HAVE to Abide By
+
+1. **Open-source requirement.** If you use any code from this project (other than its API classes), your project must also be open source (i.e., its source code must be visible).
+
+2. **Proper credit.** When you copy portions of the code, you must give proper credit in an appropriate place.
+
+---
+
+## 5. Resources (Art, Models and Other Assets)
+
+1. **Attribution.** Always credit the original artist/creator of the resources.
+
+2. **Permission before copying.** You must obtain permission before copying assets.
+
+3. **Addon exception.** Addon mods may use and mix art and model assets for the sole purpose of "being an addon". When in doubt, ask first.
+
+---
+
+## 6. Contributing
+
+1. Original authors retain the copyright of their contributed code and resources.
+
+2. The repository owner obtains the right to use and modify the contributed code and resources, and this right is irrevocable.
+
+3. Any code or resource submitted must be licensed to this project under this license.
+
+---
+
+## 7. Modpack Inclusion Permission for Mods (CurseForge-Hosted Only)
 
 For works that are **mods**, the author grants one limited, non-transferable permission: the mod may be included in modpacks that are created, hosted and distributed through the CurseForge platform, subject to **ALL** of the following conditions:
 
@@ -29,7 +98,7 @@ For works that are **mods**, the author grants one limited, non-transferable per
 
 ---
 
-## 3. Restriction on Redistribution of Modified Modpacks
+## 8. Restriction on Redistribution of Modified Modpacks
 
 For works that are **modpacks** published by Huziyang520, no one may distribute a modified version of the modpack.
 
@@ -41,121 +110,28 @@ For works that are **modpacks** published by Huziyang520, no one may distribute 
 
 ---
 
-## 4. Prohibited Actions
+## 9. Summary of Attitude
 
-Except as expressly permitted in Section 2, the following actions are strictly prohibited without the author's prior written authorization:
-
-1. Distributing, reposting, mirroring or otherwise making this mod's Jar file available for download on any other platform (Modrinth, GitHub, Discord, cloud drives, forums, Tieba, QQ groups, etc.).
-
-2. Packaging this mod's Jar file into any modpack distribution file.
-
-3. Redistributing a modified version of any modpack published by Huziyang520.
-
-4. Using this work for commercial purposes (including but not limited to paid modpacks, paid servers, or paid products / services that feature this work).
-
-5. Decompiling, disassembling, reverse-engineering this work, or creating derivative works based on this work.
-
-6. Removing, obscuring or tampering with the copyright notice, license text or author attribution contained in this work's files.
+- **Encouraged:** viewing the code, learning, drawing inspiration, being creative, and having fun.
+- **Encouraged:** pointing out problems you find, and submitting Pull Requests with fixes.
+- **Opposed:** stealing code or assets.
 
 ---
 
-## 5. Termination
+## 10. Termination
 
 Any violation of any term of this license will automatically terminate **ALL** permissions granted by this license, without further notice from the author. Upon termination, the violating party must immediately stop using and delete all copies of this work, and stop distributing modified versions of this work. The author reserves the right to pursue all available legal remedies.
 
 ---
 
-## 6. Disclaimer
+## 11. Disclaimer
 
-This work is provided "as is", without any express or implied warranty, including but not limited to warranties of merchantability, fitness for a particular purpose, and non-infringement. In no event shall the author Huziyang520 be liable for any direct, indirect, incidental, special or consequential damages arising from the use of or inability to use this work.
+This work is provided "as is", without any express or implied warranty, including but not limited to warranties of merchantability, fitness for a particular purpose, and non-infringement. In no event shall the author Huziyang520 be liable for any claims, damages or other liability, whether in contract, tort or otherwise, arising from the use of or inability to use this work.
 
 ---
 
-## 7. Miscellaneous
+## 12. Miscellaneous & Contact
 
 The right to interpret this license belongs to the author, Huziyang520. The author reserves the right to modify the terms of this license or to grant separate authorization (including commercial licensing) for this work at any time. Published versions are governed by the version of the license attached at the time of their release.
 
-To request permissions not granted by this license (e.g. inclusion in non-CurseForge platforms, special distribution needs), please submit a written request through the contact information published on the author's CurseForge project page.
-
----
-
----
-
-# 保留所有权利许可证（ARR）
-## 模组 / 整合包 通用
-
-版权所有 (c) Huziyang520。保留所有权利。
-
-**适用作品：** 由 Huziyang520 发布的 Minecraft 模组与整合包（含 Jar 文件、源代码、材质、模型、音效、配置文件、任务、配方、脚本等资源）。
-
-**许可证类型：** All Rights Reserved（保留所有权利）
-
----
-
-## 一、权利保留
-
-本作品的一切权利（包括但不限于著作权、修改权、复制权、发行权、信息网络传播权）均由作者 **Huziyang520** 保留。凡本许可证未明确授予的权利，均归作者所有。任何对本作品的使用行为，均须以本许可证的明文许可为依据。
-
----
-
-## 二、模组的整合包收录许可（仅限 CurseForge 托管）
-
-对于**模组**类作品，作者仅授予一项有限的、不可转让的许可：**允许将该模组收录于通过 CurseForge 平台托管并分发的整合包中**，且必须同时满足以下全部条件：
-
-1. **平台限制。** 该整合包必须在 CurseForge 平台上创建、托管并分发。任何在 CurseForge 之外（包括但不限于 Modrinth、GitHub、自建网站、网盘、论坛附件等）托管的整合包，均不享有本许可。
-
-2. **仅限清单引用。** 整合包作者仅可通过 CurseForge 的依赖 / 模组清单功能，将该模组作为外部依赖项引用。**严禁将该模组的 Jar 文件直接打包、嵌入或以任何形式包含在整合包的发行文件（.zip / .mrpack / .jar 等）之中**。整合包中不得含有该模组 Jar 文件的副本。
-
-3. **不得修改。** 被收录的模组必须是作者在 CurseForge 上发布的**未经修改的原版文件**。不得对 Jar 文件进行解包、重打包、删改、混淆、二次编译或任何形式的修改。
-
-4. **署名要求。** 整合包描述页面中应当以合理方式注明该模组名称及作者 "Huziyang520"，并尽可能提供指向该模组 CurseForge 页面的链接。
-
----
-
-## 三、整合包二次修改后的分发限制
-
-对于由 Huziyang520 发布的**整合包**类作品，任何人均不得在对其进行二次修改后进行分发。
-
-1. 若任何人对 Huziyang520 发布的整合包进行了任何形式的修改（包括但不限于增删模组、调整配置文件、更换版本、修改任务 / 配方 / 脚本、重新打包等），**修改后的整合包不得以任何形式向公众分发、传播或公开提供下载**。
-
-2. 本限制适用于所有分发渠道，无论免费或付费、公开或半公开、直接提供文件或通过第三方平台间接提供。
-
-3. 个人可在自己的设备上对整合包进行修改并自行使用，但仅限于**私人、非公开**用途。
-
----
-
-## 四、明确禁止的行为
-
-除本许可证第二条明确许可的情形外，以下行为均被严格禁止，未经作者事先书面授权，任何人不得实施：
-
-1. 在其他任何平台（Modrinth、GitHub、Discord、网盘、论坛、贴吧、QQ 群等）分发、转载、镜像或提供本模组 Jar 文件的下载。
-
-2. 将本模组 Jar 文件打包进任何整合包发行文件内。
-
-3. 对 Huziyang520 发布的整合包进行二次修改后进行分发。
-
-4. 将本作品用于商业用途（包括但不限于付费整合包、付费服务器、以本作品为卖点的付费产品或服务）。
-
-5. 对本作品进行反编译、反汇编、逆向工程，或基于本作品创建衍生作品。
-
-6. 移除、遮蔽或篡改本作品文件内的版权声明、许可证文本或作者署名信息。
-
----
-
-## 五、许可终止
-
-违反本许可证任何条款的行为，将导致本许可证授予的全部许可**自动终止**，无需作者另行通知。许可终止后，违规方必须立即停止使用并删除所有本作品的副本，并停止分发本作品的修改版本。作者保留追究相关法律责任的权利。
-
----
-
-## 六、免责声明
-
-本作品按"原样"提供，不附带任何明示或默示的担保，包括但不限于对适销性、特定用途适用性及不侵权的担保。在任何情况下，作者 Huziyang520 均不对因使用或无法使用本作品而产生的任何直接、间接、偶然、特殊或后果性损害承担责任。
-
----
-
-## 七、其他
-
-本许可证的解释权归作者 **Huziyang520** 所有。作者保留随时修改本许可证条款或对本作品另行授权（包括商业授权）的权利。已发布的版本适用其发布时附带的许可证版本。
-
-如需申请本许可证未授予的额外权限（如非 CurseForge 平台收录、特殊分发需求等），请通过作者在 CurseForge 项目页面公布的联系方式提出书面申请。
+For license-related questions or permissions not granted by this license (e.g. inclusion in non-CurseForge platforms, special distribution needs), please contact: **2750417271@qq.com**
